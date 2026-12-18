@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core'
 import localforage from 'localforage'
 import { toRaw } from 'vue'
-import { topicsOf } from './markdownParser'
+import { exportMarkdown, initTask, topicsOf } from './markdownParser.js'
 export const db = localforage.createInstance({
   name: 'skillmap-tracker',
   storeName: 'workspace',
@@ -17,10 +17,30 @@ const base64 = (blob) =>
     reader.onerror = () => reject(reader.error)
     reader.readAsDataURL(blob)
   })
+export async function markdownWithAudio(map) {
+  const urls = new Map()
+  for (const topic of topicsOf(map)) {
+    for (const task of topic.tasks) {
+      for (const clip of task.voiceNotes ?? []) {
+        const mime = clip.blob.type.split(';')[0]
+        urls.set(
+          clip.id,
+          'data:' + mime + ';base64,' + (await base64(clip.blob)),
+        )
+      }
+    }
+  }
+  return exportMarkdown(map, urls)
+}
+function clipsOf(topic) {
+  return topic.audio.concat(
+    topic.tasks.flatMap((task) => task.voiceNotes ?? []),
+  )
+}
 export async function encodeBackup(state) {
   const copy = snapshot(state)
   for (const topic of copy.maps.flatMap(topicsOf)) {
-    for (const clip of topic.audio) {
+    for (const clip of clipsOf(topic)) {
       clip.type = clip.blob.type
       clip.base64 = await base64(clip.blob)
       delete clip.blob
@@ -75,9 +95,16 @@ export async function decodeBackup(raw) {
         )
         for (const task of topic.tasks) {
           entity(task)
-          check(typeof task.done === 'boolean')
+          initTask(task)
+          check(
+            typeof task.done === 'boolean' &&
+              typeof task.explanation === 'string' &&
+              typeof task.codeNotes === 'string' &&
+              Number.isFinite(task.updatedAt) &&
+              Array.isArray(task.voiceNotes),
+          )
         }
-        for (const clip of topic.audio) {
+        for (const clip of clipsOf(topic)) {
           check(
             typeof clip.id === 'string' &&
               !ids.has(clip.id) &&

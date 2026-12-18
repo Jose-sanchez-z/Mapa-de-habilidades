@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f9b94d"/><g fill="none" stroke="#252015" stroke-width="2.5" stroke-linejoin="round"><path d="m7 16 13-7 13 7-13 7z"/><path d="m7 21 13 7 13-7M7 26l13 7 13-7"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254">
+  <title>SkillMap</title>
+  <defs>
+    <linearGradient id="amber" x2="100%" y2="100%">
+      <stop stop-color="#ffce60"/>
+      <stop offset="1" stop-color="#f59a22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1254" height="1254" rx="300" fill="url(#amber)"/>
+  <path fill="#191919" d="M876 200 Q882 186 888 200
+    C915 300 925 308 1025 335 Q1040 341 1025 347
+    C925 374 915 383 888 482 Q882 496 876 482 Q855 400 815 380
+    C612 414 486 423 486 512 C486 650 936 524 936 792
+    C936 924 813 998 662 998 L450 997
+    A112 112 0 1 1 450 903 L625 901
+    C734 900 806 859 806 798 C806 643 367 759 367 531
+    C367 409 490 349 651 344 C824 339 846 306 876 200 Z
+    M409 951 A61 61 0 1 0 287 951 A61 61 0 1 0 409 951 Z"/>
+</svg>

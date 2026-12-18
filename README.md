@@ -42,10 +42,11 @@ Por defecto, un título coincidente activa la fusión. También puedes elegir un
 
 ## Estudiar y respaldar
 
-- En **Mapa de ruta**, abre un tema para marcar su dominio, completar subtareas, dictar o escribir tu explicación, grabar notas de voz de hasta dos minutos y guardar código. Los cambios se guardan automáticamente. Android usa el reconocedor nativo. En web, el dictado requiere un navegador con Web Speech API.
+- En **Mapa de ruta**, abre un tema para marcar su dominio, completar subtareas, dictar o escribir tu explicación, grabar notas de voz de hasta dos minutos y guardar código. Toca el título o la flecha de una subtarea para guardar su propia explicación, grabaciones y código. La casilla solo cambia su estado. Los cambios se guardan automáticamente. Android usa el reconocedor nativo. En web, el dictado requiere un navegador con Web Speech API.
 - El progreso de cada módulo y habilidad es el promedio de sus temas. Los pesos son 0 para pendiente, 30 para en estudio, 70 para practicado y 100 para dominado.
 - **Modo enfoque** reúne los tres primeros temas pendientes en orden de mapa, módulo y tema. Muestra también los repasos que vencen a los 7 y 30 días del dominio. Registra cada repaso desde el detalle. El temporizador alterna periodos de estudio de 25 minutos con descansos de 5 minutos, que puedes iniciar o pausar.
-- **Exportar Markdown** guarda la estructura del mapa, sus objetivos y casillas. Para transferir progreso, explicaciones, código, grabaciones y apariencia, usa **Respaldo de datos**. El JSON incluye el audio codificado en base64. La restauración muestra el número de mapas y pide confirmar el reemplazo. En Android, las exportaciones abren el menú para compartir o guardar el archivo.
+- **Exportar Markdown** guarda la estructura del mapa, sus objetivos, casillas y las notas de cada subtarea. Los enlaces de audio llevan la grabación integrada y algunos lectores de Markdown los bloquean. La importación de Markdown solo lee la estructura, los objetivos y las casillas. Para transferir progreso, explicaciones, código, grabaciones y apariencia, usa **Respaldo de datos**. El JSON incluye el audio codificado en base64. La restauración muestra el número de mapas y pide confirmar el reemplazo. En Android, las exportaciones abren el menú para compartir o guardar el archivo.
+- En Android, Atrás vuelve de la subtarea al tema y del tema al mapa. También cierra los menús y la búsqueda antes de volver a Inicio. Desde Inicio minimiza la aplicación.
 - En móvil, el botón de menú superior da acceso al respaldo y al modo claro. El navegador y el APK mantienen almacenes propios. Usa un respaldo para mover tu trabajo entre ellos.
 
 ## Generar el APK con GitHub Actions

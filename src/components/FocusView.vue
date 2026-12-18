@@ -74,7 +74,7 @@ onBeforeUnmount(() => clearInterval(interval))
             class="focus-row"
             v-for="(item, i) in items"
             :key="item.topic.id"
-            @click="$emit('open', item.topic, item.module.title)"
+            @click="$emit('open', item.topic, item.module.title, item.map.id)"
           >
             <b>{{ String(i + 1).padStart(2, '0') }}</b>
             <div>

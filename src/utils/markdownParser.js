@@ -21,6 +21,13 @@ export function progress(topics) {
       )
     : 0
 }
+export function initTask(task) {
+  task.explanation ??= ''
+  task.voiceNotes ??= []
+  task.codeNotes ??= ''
+  task.updatedAt ??= 0
+  return task
+}
 export function parseMarkdown(markdown) {
   let map, module, topic, fence
   for (const raw of markdown.replace(/^\uFEFF/, '').split(/\r?\n/)) {
@@ -76,11 +83,13 @@ export function parseMarkdown(markdown) {
         .join('\n')
     const task = line.match(/^[-*+]\s+(?:\[([ xX])\]\s*)?(.+)$/)
     if (task)
-      topic.tasks.push({
-        id: uid(),
-        title: task[2].trim(),
-        done: task[1]?.toLowerCase() === 'x',
-      })
+      topic.tasks.push(
+        initTask({
+          id: uid(),
+          title: task[2].trim(),
+          done: task[1]?.toLowerCase() === 'x',
+        }),
+      )
   }
   if (!map || !topicsOf(map).length)
     throw Error(
@@ -114,7 +123,23 @@ export function mergeMap(existing, incoming) {
   }
   return existing
 }
-export function exportMarkdown(map) {
+function appendNote(lines, label, text) {
+  if (!text?.trim()) return
+  // A fence longer than any in the note protects headings and checklists on import.
+  let fence = '~~~'
+  for (const [run] of text.matchAll(/~+/g)) {
+    if (run.length >= fence.length) fence = run + '~'
+  }
+  lines.push(
+    '',
+    '  **' + label + '**',
+    '',
+    '  ' + fence,
+    text.replace(/^/gm, '  '),
+    '  ' + fence,
+  )
+}
+export function exportMarkdown(map, audioUrls = new Map()) {
   const lines = ['# ' + map.title]
   for (const module of map.modules) {
     lines.push('', '## ' + module.title)
@@ -122,11 +147,17 @@ export function exportMarkdown(map) {
       lines.push('', '### ' + topic.title)
       if (topic.description)
         lines.push(...topic.description.split('\n').map((line) => '> ' + line))
-      lines.push(
-        ...topic.tasks.map(
-          (task) => '- [' + (task.done ? 'x' : ' ') + '] ' + task.title,
-        ),
-      )
+      for (const task of topic.tasks) {
+        lines.push('- [' + (task.done ? 'x' : ' ') + '] ' + task.title)
+        appendNote(lines, 'Explicación con mis palabras', task.explanation)
+        task.voiceNotes?.forEach((clip, i) => {
+          const label =
+            'Nota de voz ' + (i + 1) + ' (' + Math.round(clip.duration) + ' s)'
+          const url = audioUrls.get(clip.id)
+          lines.push('', '  ' + (url ? '[' + label + '](' + url + ')' : label))
+        })
+        appendNote(lines, 'Código y errores comunes', task.codeNotes)
+      }
     }
   }
   return lines.join('\n') + '\n'

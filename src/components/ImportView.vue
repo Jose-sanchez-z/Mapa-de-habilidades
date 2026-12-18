@@ -51,6 +51,12 @@ async function copy() {
     showPrompt.value = true
   }
 }
+function dismiss() {
+  if (!showPrompt.value) return false
+  showPrompt.value = false
+  return true
+}
+defineExpose({ dismiss })
 </script>
 <template>
   <div class="page-head">

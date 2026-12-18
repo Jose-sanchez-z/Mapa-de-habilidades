@@ -24,7 +24,10 @@ async function toggle() {
     }
   }
 }
-onBeforeUnmount(() => URL.revokeObjectURL(url))
+onBeforeUnmount(() => {
+  player.value?.pause()
+  URL.revokeObjectURL(url)
+})
 function rewind() {
   playing.value = false
   position.value = 0
@@ -37,7 +40,7 @@ function rewind() {
       ref="player"
       :src="url"
       preload="metadata"
-      @timeupdate="position = player.currentTime"
+      @timeupdate="position = $event.currentTarget.currentTime"
       @play="playing = true"
       @pause="playing = false"
       @ended="rewind"

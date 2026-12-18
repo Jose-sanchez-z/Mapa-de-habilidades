@@ -54,6 +54,7 @@ export function useVoiceTools(onTranscript, onClip) {
           await SpeechRecognition.addListener(
             'partialResults',
             ({ matches }) => {
+              if (disposed) return
               interim = matches?.[0] || interim
               onTranscript(interim, false)
             },
@@ -79,6 +80,7 @@ export function useVoiceTools(onTranscript, onClip) {
           popup: false,
           maxResults: 1,
         })
+        if (disposed) return
         // On Android the plugin may end a session without a listeningState error event.
         monitor = setInterval(async () => {
           if (!native || settling) return
@@ -211,6 +213,7 @@ export function useVoiceTools(onTranscript, onClip) {
   }
   onBeforeUnmount(() => {
     disposed = true
+    if (native) commit()
     stop()
   })
   return { mode, error, dictate, record, stop }

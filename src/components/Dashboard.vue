@@ -62,6 +62,12 @@ function toggleSearch() {
   searching.value = !searching.value
   query.value = ''
 }
+function dismiss() {
+  if (!searching.value) return false
+  toggleSearch()
+  return true
+}
+defineExpose({ dismiss })
 </script>
 <template>
   <div class="page-head">

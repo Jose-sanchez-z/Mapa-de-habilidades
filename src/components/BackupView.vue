@@ -42,6 +42,12 @@ function restore() {
   emit('restore', pending.value)
   pending.value = null
 }
+function dismiss() {
+  if (!pending.value) return false
+  pending.value = null
+  return true
+}
+defineExpose({ dismiss })
 </script>
 <template>
   <div class="page-head">

@@ -995,6 +995,26 @@ input::placeholder {
   width: 16px;
   height: 16px;
 }
+.task-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  text-align: left;
+}
+.task-link span {
+  margin-right: auto;
+}
+.task-link:hover {
+  color: var(--accent);
+}
+.task-link span,
+.detail-dialog h2,
+.detail-head .eyebrow {
+  overflow-wrap: anywhere;
+}
 .done {
   text-decoration: line-through;
   color: var(--muted);

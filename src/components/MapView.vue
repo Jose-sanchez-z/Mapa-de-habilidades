@@ -6,9 +6,8 @@ import {
   progress,
   levels,
   dueReviews,
-  exportMarkdown,
 } from '../utils/markdownParser'
-import { download } from '../utils/storage'
+import { download, markdownWithAudio } from '../utils/storage'
 const props = defineProps({ map: Object, maps: Array })
 const emit = defineEmits(['open', 'select', 'notify', 'import'])
 const filter = ref(0),
@@ -44,7 +43,7 @@ async function save() {
   try {
     await download(
       props.map.title + '.md',
-      exportMarkdown(props.map),
+      await markdownWithAudio(props.map),
       'text/markdown',
     )
   } catch {
